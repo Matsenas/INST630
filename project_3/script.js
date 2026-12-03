@@ -54,21 +54,18 @@ const lowest = (list, value) => list.reduce((a, b) => (value(b) < value(a) ? b :
 
 /* ---------- The figures in the story text, one function per row ---------- */
 
-/** Row 1, the trend: the latest year, the change since the first, the pandemic low and the recovery. */
+/** Row 1, the trend: the latest year's total, the change since the first year, the pandemic low as a
+    share of the first year, and the change in revenue per visitor. The years themselves (2015, 2021,
+    the recovery year, 2025) are written into the text, which is built around them. */
 const trendFigures = (trend, { field }) => {
   const value = (row) => row[field];
   const [first, last] = [trend[0], trend.at(-1)];
   const low = lowest(trend, value);
-  const back = trend.find((row) => row.year > low.year && value(row) >= value(first));
   const perVisitor = (row) => row.revenueReal / row.visitors;
   return {
-    trendFirstYear: String(first.year),
-    trendLastYear: String(last.year),
     trendTotal: field === 'visitors' ? format.count(last.visitors) : format.euros(last.revenueReal),
     trendChange: percentChange(value(last), value(first)),
     trendLow: share(value(low), value(first)),
-    trendLowYear: String(low.year),
-    trendBack: String(back?.year ?? '—'),
     trendPerVisitor: percentChange(perVisitor(last), perVisitor(first)),
   };
 };
@@ -107,17 +104,10 @@ const topFigures = (best, { field, amount }) => {
 };
 
 /** Row 4, the top three against the rest: their largest share, and their share in the latest year. */
-const shareFigures = (shares) => {
-  const peak = highest(shares, (row) => row.topShare);
-  const latest = shares.at(-1);
-  return {
-    shareMax: `${peak.topShare.toFixed(1)}%`,
-    shareMaxYear: String(peak.year),
-    shareLatestYear: String(latest.year),
-    shareLatest: `${latest.topShare.toFixed(1)}%`,
-    shareLatestOthers: format.count(latest.otherCount),
-  };
-};
+const shareFigures = (shares) => ({
+  shareMax: `${highest(shares, (row) => row.topShare).topShare.toFixed(1)}%`,
+  shareLatest: `${shares.at(-1).topShare.toFixed(1)}%`,
+});
 
 /** Row 5, the audience mix: the share taken by shows for adults and for children, first and last year. */
 const mixFigures = (mix) => {
@@ -125,24 +115,10 @@ const mixFigures = (mix) => {
   const [adults, children] = [AUDIENCE_ORDER.at(-1), AUDIENCE_ORDER[1]];
   const groupShare = (row, group) => share(row.byGroup.get(group), row.total);
   return {
-    mixFirstYear: String(first.year),
-    mixLastYear: String(last.year),
     mixAdultsFirst: groupShare(first, adults),
     mixAdultsLast: groupShare(last, adults),
     mixChildrenFirst: groupShare(first, children),
     mixChildrenLast: groupShare(last, children),
-  };
-};
-
-/** Row 5 again: how many productions played in the first and last year. The same in both lenses. */
-const countFigures = (count) => {
-  const [first, last] = [count[0], count.at(-1)];
-  return {
-    countFirst: format.count(first.total),
-    countLast: format.count(last.total),
-    countFirstYear: String(first.year),
-    countLastYear: String(last.year),
-    countChange: `${percentChange(last.total, first.total)} more`,
   };
 };
 
@@ -262,12 +238,8 @@ const main = async () => {
       mix: byLens((field) => audienceMix(data, field)),
     };
 
-    // Figures that are the same in both lenses are written once.
-    fillStats({
-      swarmMin: format.count(SWARM_MIN_VISITORS),
-      productions: format.count(data.productions.length),
-      ...countFigures(audienceMix(data, 'productions')),
-    });
+    // The beeswarm's threshold is a setting above, so the text follows it.
+    fillStats({ swarmMin: format.count(SWARM_MIN_VISITORS) });
 
     const figures = Object.fromEntries(Object.keys(MEASURES).map((name) => [name, figuresFor(name, shaped)]));
     story = { figures, ...drawCharts(shaped) };

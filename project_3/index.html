@@ -36,13 +36,11 @@
     <p class="visually-hidden" role="status" id="lens-status"></p>
 
     <main>
-        <!-- The lens wraps the story: the picker sits under a small "Pick a lens" title, and once the reader
-             scrolls it up to the top of the screen it sticks there until the story ends. -->
         <div class="lens-scope">
             <h2 class="lens-title" id="lens-title">Pick a lens</h2>
             <fieldset class="lens-picker" aria-describedby="lens-title">
                 <legend class="visually-hidden">Lens</legend>
-                <!-- A switch with a sliding thumb: click or tap a side, drag the thumb across, or use the arrow keys. -->
+                <!-- A switch where a click, tap, drag, or arrow keys work. -->
                 <div class="lens-picker__track">
                     <!-- The thumb carries a white copy of both labels, clipped to its edges, so text is white
                          exactly where the thumb covers it, even half-way through a drag. -->
@@ -62,10 +60,10 @@
                 <section class="story__row" aria-labelledby="step-trend">
                     <div class="story__text">
                         <h2 id="step-trend">Annual trends and the impact of COVID-19</h2>
-                        <p data-lens-only="visitors">In <span data-stat="trendLastYear">2025</span> theatres drew <strong data-stat="trendTotal">1.2 million</strong> visitors, <strong data-stat="trendChange">13%</strong> more than in <span data-stat="trendFirstYear">2015</span>.</p>
-                        <p data-lens-only="visitors">The pandemic cut deep: in <span data-stat="trendLowYear">2021</span> attendance fell to <strong data-stat="trendLow">57%</strong> of its 2015 level, and only in <span data-stat="trendBack">2023</span> did it pass that level again.</p>
-                        <p data-lens-only="revenue">In <span data-stat="trendLastYear">2025</span> tickets brought in <strong data-stat="trendTotal">€25M</strong>, <strong data-stat="trendChange">56%</strong> more than in <span data-stat="trendFirstYear">2015</span>, even after adjusting for inflation.</p>
-                        <p data-lens-only="revenue">Revenue fell to <strong data-stat="trendLow">66%</strong> of its 2015 level in <span data-stat="trendLowYear">2021</span> but was back above it by <span data-stat="trendBack">2022</span>, a year before the audience. Each visitor now pays <strong data-stat="trendPerVisitor">38%</strong> more for a ticket in real terms.</p>
+                        <p data-lens-only="visitors">In 2025 theatres drew <strong data-stat="trendTotal">1.2 million</strong> visitors, <strong data-stat="trendChange">13%</strong> more than in 2015.</p>
+                        <p data-lens-only="visitors">The pandemic dropped 2021 attendance to <strong data-stat="trendLow">57%</strong> of its 2015 level, and only in 2023 did it pass that level again.</p>
+                        <p data-lens-only="revenue">In 2025 tickets brought in <strong data-stat="trendTotal">€25M</strong>. That's <strong data-stat="trendChange">56%</strong> more than in 2015, inflation-adjusted.</p>
+                        <p data-lens-only="revenue">The pandemic dropped 2021 revenues to <strong data-stat="trendLow">66%</strong> of its 2015 level, but it recovered by 2022, a year before the audience. Each visitor now pays <strong data-stat="trendPerVisitor">38%</strong> more for a ticket in real terms.</p>
                     </div>
                     <figure class="chart" aria-labelledby="trend-title">
                         <figcaption>
@@ -123,7 +121,7 @@
                     <div class="story__text">
                         <h2 id="step-share">Big picture shows diversity</h2>
                         <p>Each bar is one year's <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue</span>. Every production outside the top three is folded into the grey "Others"; the year's third, second and <span data-lens-only="visitors">most-visited</span><span data-lens-only="revenue">highest-earning</span> production follow at the end of the bar.</p>
-                        <p>Together the top three never took more than <strong data-stat="shareMax">6.5%</strong> of a year's <span data-lens-only="visitors">audience</span><span data-lens-only="revenue">ticket revenue</span>, a peak reached in <span data-stat="shareMaxYear">2020</span>. In <span data-stat="shareLatestYear">2025</span> they took <strong data-stat="shareLatest">4.2%</strong>, and the other <span data-stat="shareLatestOthers">703</span> productions shared the rest.</p>
+                        <p>Together the top three never took more than <strong data-stat="shareMax">6.5%</strong> of a year's <span data-lens-only="visitors">audience</span><span data-lens-only="revenue">ticket revenue</span>, a peak reached in 2020. In 2025 they took <strong data-stat="shareLatest">4.2%</strong>, and the other 703 productions shared the rest.</p>
                     </div>
                     <figure class="chart" aria-labelledby="share-title">
                         <figcaption>
@@ -143,8 +141,8 @@
                     <div class="story__text">
                         <h2 id="step-mix">Adults take an ever-growing share</h2>
                         <p>The same yearly <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue</span>, now split by the age group each production was made for, from toddlers at the left to adults at the right.</p>
-                        <p>Shows for adults <span data-lens-only="visitors">drew</span><span data-lens-only="revenue">took</span> <strong data-stat="mixAdultsFirst">65%</strong> of <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue</span> in <span data-stat="mixFirstYear">2015</span> and <strong data-stat="mixAdultsLast">75%</strong> in <span data-stat="mixLastYear">2025</span>. Over the same years the share of shows for children aged 6–11 fell from <strong data-stat="mixChildrenFirst">24%</strong> to <strong data-stat="mixChildrenLast">16%</strong>.</p>
-                        <p>Counted in productions, the stage grew <span data-lens-only="visitors">faster than its audience</span><span data-lens-only="revenue">more slowly than its takings</span>: <span data-stat="countFirst">549</span> shows played in <span data-stat="countFirstYear">2015</span> and <span data-stat="countLast">706</span> in <span data-stat="countLastYear">2025</span>, <strong class="stat--fixed" data-stat="countChange">29% more</strong>, while <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue</span> grew by <strong data-stat="trendChange">13%</strong>.</p>
+                        <p>Shows for adults <span data-lens-only="visitors">drew</span><span data-lens-only="revenue">took</span> <strong data-stat="mixAdultsFirst">65%</strong> of <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue</span> in 2015 and <strong data-stat="mixAdultsLast">75%</strong> in 2025. Over the same years the share of shows for children aged 6–11 fell from <strong data-stat="mixChildrenFirst">24%</strong> to <strong data-stat="mixChildrenLast">16%</strong>.</p>
+                        <p>Counted in productions, the stage grew <span data-lens-only="visitors">faster than its audience</span><span data-lens-only="revenue">more slowly than its takings</span>: 549 shows played in 2015 and 706 in 2025, <strong class="stat--fixed">29% more</strong>, while <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue</span> grew by <strong data-stat="trendChange">13%</strong>.</p>
                     </div>
                     <figure class="chart" aria-labelledby="mix-title">
                         <figcaption>
@@ -167,7 +165,7 @@
 
         <section class="about" aria-labelledby="about-heading">
             <h2 id="about-heading" class="visually-hidden">About the data</h2>
-            <p>Each year <a href="https://teater.ee/teatristatistika/">Eesti Teatri Agentuur</a> (the Estonian Theatre Agency) publishes the full repertoire of every theatre that reports to them, with each production's details, visitors and ticket revenues. This site explores the past eleven of those lists covering <strong data-stat="productions">2,920</strong> productions.</p>
+            <p>Each year theatres in Estonia report their performance to <a href="https://teater.ee/teatristatistika/">Eesti Teatri Agentuur</a> (the Estonian Theatre Agency) who then publishes an aggregated national repertoire detailing each production's categorization, visitors and ticket revenues. This site explores the past eleven of those published overviews, which in total cover <strong>2,920</strong> productions.</p>
         </section>
     </main>
 

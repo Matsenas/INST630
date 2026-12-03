@@ -74,16 +74,14 @@ export const topProductions = ({ meta, productions }, measure = 'visitors', coun
     };
   });
 
-/** For each year, visitors (or, with measure 'revenueReal', ticket revenue in 2025 euros, or with
-    'productions', the number of productions on stage) summed by the audience age group of each
-    production, every group listed youngest first. */
+/** For each year, visitors (or, with measure 'revenueReal', ticket revenue in 2025 euros) summed by
+    the audience age group of each production, every group listed youngest first. */
 export const audienceMix = ({ meta, productions }, measure = 'visitors') =>
   meta.years.map((year) => {
-    const value = measure === 'productions' ? () => 1 : (season) => season[measure];
     const byGroup = new Map(AUDIENCE_ORDER.map((group) => [group, 0]));
     for (const { audience, seasons } of productions) {
       const season = seasons.find((s) => s.year === year);
-      if (season) byGroup.set(audience, (byGroup.get(audience) ?? 0) + value(season));
+      if (season) byGroup.set(audience, (byGroup.get(audience) ?? 0) + season[measure]);
     }
     return { year, byGroup, total: [...byGroup.values()].reduce((a, b) => a + b, 0) };
   });
