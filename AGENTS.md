@@ -25,6 +25,7 @@ No transpiler is configured; browsers run the source as written.
 - Every page: `<!DOCTYPE html>`, `lang` on `<html>`, `<meta charset="utf-8">`, a viewport meta tag, and a descriptive `<title>`.
 - Keep pages accessible: real heading hierarchy, alt text on images, labels on form controls, visible focus styles.
 - Vanilla CSS. No frameworks or preprocessors unless an assignment asks for one.
+- Never use "·" (middle dot) as a separator in UI text. Separate items with normal punctuation (sentences, commas, parentheses) or with layout (line breaks, list items).
 
 ## Working in this repo
 

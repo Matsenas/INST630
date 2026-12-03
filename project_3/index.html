@@ -1,39 +1,178 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lens="visitors">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Project 3</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>10 Years of Estonian Theatre</title>
+    <meta name="description" content="Visitors, ticket revenue and every production on Estonian stages from 2015 to 2025, from Eesti Teatri Agentuur's repertoire statistics.">
+    <!-- Link previews (Open Graph); the image needs a full address, so it points at the GitHub Pages copy. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="10 Years of Estonian Theatre">
+    <meta property="og:description" content="Visitors, ticket revenue and every production on Estonian stages from 2015 to 2025, from Eesti Teatri Agentuur's repertoire statistics.">
+    <meta property="og:url" content="https://matsenas.github.io/INST630/project_3/">
+    <meta property="og:image" content="https://matsenas.github.io/INST630/project_3/20250307-kontrastid-1280.jpg">
+    <meta property="og:image:alt" content="Two dancers on a dark stage in Vanemuine Theatre's production Kontrastid. Photo: Rünno Lahesoo">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400&family=Epilogue:wght@400..700&display=swap">
     <link rel="stylesheet" href="style.css">
-    <!-- Scrollama via script tag exposes a global `scrollama` function -->
-    <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
     <script type="module" src="script.js"></script>
 </head>
 <body>
-    <header>
-        <h1>Project 3</h1>
+    <header class="masthead">
+        <figure class="hero">
+            <img src="20250307-kontrastid.jpg"
+                 srcset="20250307-kontrastid-1280.jpg 1280w, 20250307-kontrastid.jpg 2560w"
+                 sizes="min(64rem, 100vw - 1.5rem, 64svh * 1.4)"
+                 width="2560" height="1829" fetchpriority="high"
+                 alt="Two dancers on a dark stage. A bare-chested man leans back with his arms raised while a woman in a red dress arches backwards over his knee, her hands reaching for the floor.">
+            <figcaption>A scene from Vanemuine Theatre's production <cite>Kontrastid</cite>. Photo: Rünno Lahesoo</figcaption>
+        </figure>
+        <h1>10 Years of Estonian Theatre</h1>
+        <p class="masthead__lede">Explore the Estonian theatre scene from 2015 to 2025 in two lenses.</p>
     </header>
 
+    <p class="visually-hidden" role="status" id="lens-status"></p>
+
     <main>
-        <section class="intro">
-            <p>Scroll down to see my Scrollama setup :)</p>
-        </section>
+        <div class="lens-scope">
+            <h2 class="lens-title" id="lens-title">Pick a lens</h2>
+            <fieldset class="lens-picker" aria-describedby="lens-title">
+                <legend class="visually-hidden">Lens</legend>
+                <!-- A switch where a click, tap, drag, or arrow keys work. -->
+                <div class="lens-picker__track">
+                    <!-- The thumb carries a white copy of both labels, clipped to its edges, so text is white
+                         exactly where the thumb covers it, even half-way through a drag. -->
+                    <span class="lens-picker__thumb" aria-hidden="true">
+                        <span class="lens-picker__thumb-text">
+                            <span class="lens-picker__option"><svg class="icon"><use href="icons/human.svg#mdi-human"></use></svg>Visitors</span>
+                            <span class="lens-picker__option"><svg class="icon"><use href="icons/cash.svg#mdi-cash"></use></svg>Revenue</span>
+                        </span>
+                    </span>
+                    <label><input type="radio" name="lens" value="visitors" checked><span class="lens-picker__option"><svg class="icon" aria-hidden="true"><use href="icons/human.svg#mdi-human"></use></svg>Visitors</span></label>
+                    <label><input type="radio" name="lens" value="revenue"><span class="lens-picker__option"><svg class="icon" aria-hidden="true"><use href="icons/cash.svg#mdi-cash"></use></svg>Revenue</span></label>
+                </div>
+            </fieldset>
 
-        <section class="scrolly" aria-label="Scrolling story">
-            <div class="scrolly__steps">
-                <!-- Steps are rendered from the data in script.js -->
+            <div class="story">
+                <p class="chart-status" role="status">Loading data…</p>
+                <section class="story__row" aria-labelledby="step-trend">
+                    <div class="story__text">
+                        <h2 id="step-trend">Annual trends and the impact of COVID-19</h2>
+                        <p data-lens-only="visitors">In 2025 theatres drew <strong data-stat="trendTotal">1.2 million</strong> visitors, <strong data-stat="trendChange">13%</strong> more than in 2015.</p>
+                        <p data-lens-only="visitors">The pandemic dropped 2021 attendance to <strong data-stat="trendLow">57%</strong> of its 2015 level, and only in 2023 did it pass that level again.</p>
+                        <p data-lens-only="revenue">In 2025 tickets brought in <strong data-stat="trendTotal">€25M</strong>. That's <strong data-stat="trendChange">56%</strong> more than in 2015, inflation-adjusted.</p>
+                        <p data-lens-only="revenue">The pandemic dropped 2021 revenues to <strong data-stat="trendLow">66%</strong> of its 2015 level, but it recovered by 2022, a year before the audience. Each visitor now pays <strong data-stat="trendPerVisitor">38%</strong> more for a ticket in real terms.</p>
+                    </div>
+                    <figure class="chart" aria-labelledby="trend-title">
+                        <figcaption>
+                            <h3 id="trend-title" class="chart__title"><span data-lens-only="visitors">Visitors</span><span data-lens-only="revenue">Revenue</span> per year</h3>
+                            <p class="chart__sub">2015–2025, all productions combined. <span data-lens-only="revenue">Revenue in 2025 inflation-adjusted Euros. </span>Hover or tap the chart for each year's figures.</p>
+                        </figcaption>
+                        <div class="chart__plot" id="chart-trend"></div>
+                    </figure>
+                </section>
+                <section class="story__row" aria-labelledby="step-swarm">
+                    <div class="story__text">
+                        <h2 id="step-swarm">Most productions are recently premiered</h2>
+                        <p>Each bubble is one production that drew at least 1,000 people in the chosen year, placed at its premiere date and sized by that year's <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue</span>. Drag the year slider under the chart to step through the seasons.</p>
+                        <p>In <span data-stat="swarmYear">2025</span> the chart shows <strong class="stat--fixed" data-stat="swarmCount">369</strong> productions. Premieres from <span data-stat="swarmRecent">2023–2025</span> <span data-lens-only="visitors">drew</span><span data-lens-only="revenue">took</span> <strong data-stat="swarmRecentShare">78%</strong> of their <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue</span>.</p>
+                        <p>Only <span data-stat="swarmOld">17</span> of them had premiered at least ten years earlier. <strong class="stat--fixed" data-stat="swarmOldYoung">71%</strong> of those were for children and young people, against <strong class="stat--fixed" data-stat="swarmNewYoung">21%</strong> of the recent premieres.</p>
+                    </div>
+                    <figure class="chart" aria-labelledby="swarm-title">
+                        <figcaption>
+                            <h3 id="swarm-title" class="chart__title">Productions by premiere date and audience</h3>
+                            <p class="chart__sub">Productions with at least <span data-stat="swarmMin">1,000</span> visitors in the chosen year, sized by that year's <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue (2025 €)</span>. Colour: target audience group.</p>
+                            <ul class="legend" aria-label="Legend: audience age">
+                                <li><span class="legend__swatch" style="--swatch: var(--audience-1)"></span>Toddlers 0–5</li>
+                                <li><span class="legend__swatch" style="--swatch: var(--audience-2)"></span>Children 6–11</li>
+                                <li><span class="legend__swatch" style="--swatch: var(--audience-3)"></span>Teens 12–16</li>
+                                <li><span class="legend__swatch" style="--swatch: var(--audience-4)"></span>Young people 17–20</li>
+                                <li><span class="legend__swatch" style="--swatch: var(--audience-5)"></span>Adults 21+</li>
+                            </ul>
+                        </figcaption>
+                        <div class="chart__plot" id="chart-swarm"></div>
+                        <div class="chart__controls">
+                            <div class="year-slider">
+                                <label for="swarm-year" class="year-slider__label">Year</label>
+                                <input type="range" id="swarm-year" min="2015" max="2025" step="1" value="2025">
+                                <output for="swarm-year" id="swarm-year-output" class="year-slider__output">2025</output>
+                            </div>
+                        </div>
+                    </figure>
+                </section>
+                <section class="story__row" aria-labelledby="step-top">
+                    <div class="story__text">
+                        <h2 id="step-top">Top productions per year</h2>
+                        <p data-lens-only="visitors">The most-visited production of each year. Musicals and operetta drew the biggest crowds until 2018; since then the top spot has gone mostly to drama, from a stand-up comedy in 2019 to a new play in 2025.</p>
+                        <p data-lens-only="revenue">The highest-earning production of each year, in 2025 euros. Musicals and operetta earned the most in five of the six years to 2020; since 2021 every top earner has been a play.</p>
+                        <p>The record: <cite data-stat="topMaxTitle">Grow-up comedy THE KID</cite> (<span data-stat="topMaxTheatre">POINT Productions</span>) with <strong data-stat="topMaxValue">29,860 visitors</strong> in <span data-stat="topMaxYear">2019</span>.</p>
+                    </div>
+                    <figure class="chart" aria-labelledby="top-title">
+                        <figcaption>
+                            <h3 id="top-title" class="chart__title"><span data-lens-only="visitors">Most visited</span><span data-lens-only="revenue">Highest earning</span> production per year</h3>
+                            <p class="chart__sub"><span data-lens-only="visitors">By visitor count.</span><span data-lens-only="revenue">By ticket revenue in 2025 euros.</span> Hover or tap bars for details.</p>
+                        </figcaption>
+                        <div class="chart__plot" id="chart-top"></div>
+                    </figure>
+                </section>
+                <section class="story__row" aria-labelledby="step-share">
+                    <div class="story__text">
+                        <h2 id="step-share">Big picture shows diversity</h2>
+                        <p>Each bar is one year's <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue</span>. Every production outside the top three is folded into the grey "Others"; the year's third, second and <span data-lens-only="visitors">most-visited</span><span data-lens-only="revenue">highest-earning</span> production follow at the end of the bar.</p>
+                        <p>Together the top three never took more than <strong data-stat="shareMax">6.5%</strong> of a year's <span data-lens-only="visitors">audience</span><span data-lens-only="revenue">ticket revenue</span>, a peak reached in 2020. In 2025 they took <strong data-stat="shareLatest">4.2%</strong>, and the other 703 productions shared the rest.</p>
+                    </div>
+                    <figure class="chart" aria-labelledby="share-title">
+                        <figcaption>
+                            <h3 id="share-title" class="chart__title">Top three productions against everything else</h3>
+                            <p class="chart__sub">Each year's <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue (2025 €)</span>. Hover or tap bars for details.</p>
+                            <ul class="legend" aria-label="Legend: rank">
+                                <li><span class="legend__swatch legend__swatch--bar" style="--swatch: var(--others)"></span>Others</li>
+                                <li><span class="legend__swatch legend__swatch--bar" style="--swatch: var(--rank-3)"></span>3rd</li>
+                                <li><span class="legend__swatch legend__swatch--bar" style="--swatch: var(--rank-2)"></span>2nd</li>
+                                <li><span class="legend__swatch legend__swatch--bar" style="--swatch: var(--rank-1)"></span>1st</li>
+                            </ul>
+                        </figcaption>
+                        <div class="chart__plot" id="chart-share"></div>
+                    </figure>
+                </section>
+                <section class="story__row" aria-labelledby="step-mix">
+                    <div class="story__text">
+                        <h2 id="step-mix">Adults take an ever-growing share</h2>
+                        <p>The same yearly <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue</span>, now split by the age group each production was made for, from toddlers at the left to adults at the right.</p>
+                        <p>Shows for adults <span data-lens-only="visitors">drew</span><span data-lens-only="revenue">took</span> <strong data-stat="mixAdultsFirst">65%</strong> of <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue</span> in 2015 and <strong data-stat="mixAdultsLast">75%</strong> in 2025. Over the same years the share of shows for children aged 6–11 fell from <strong data-stat="mixChildrenFirst">24%</strong> to <strong data-stat="mixChildrenLast">16%</strong>.</p>
+                        <p>Counted in productions, the stage grew <span data-lens-only="visitors">faster than its audience</span><span data-lens-only="revenue">more slowly than its takings</span>: 549 shows played in 2015 and 706 in 2025, <strong class="stat--fixed">29% more</strong>, while <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue</span> grew by <strong data-stat="trendChange">13%</strong>.</p>
+                    </div>
+                    <figure class="chart" aria-labelledby="mix-title">
+                        <figcaption>
+                            <h3 id="mix-title" class="chart__title">Audience distributions through years <span data-lens-only="visitors">by visitors</span><span data-lens-only="revenue">by revenue</span></h3>
+                            <p class="chart__sub">Each year's <span data-lens-only="visitors">visitors</span><span data-lens-only="revenue">ticket revenue (2025 €)</span>, by the age group each production was made for. Hover or tap bars for details.</p>
+                            <ul class="legend" aria-label="Legend: audience age">
+                                <li><span class="legend__swatch legend__swatch--bar" style="--swatch: var(--audience-1)"></span>Toddlers 0–5</li>
+                                <li><span class="legend__swatch legend__swatch--bar" style="--swatch: var(--audience-2)"></span>Children 6–11</li>
+                                <li><span class="legend__swatch legend__swatch--bar" style="--swatch: var(--audience-3)"></span>Teens 12–16</li>
+                                <li><span class="legend__swatch legend__swatch--bar" style="--swatch: var(--audience-4)"></span>Young people 17–20</li>
+                                <li><span class="legend__swatch legend__swatch--bar" style="--swatch: var(--audience-5)"></span>Adults 21+</li>
+                            </ul>
+                        </figcaption>
+                        <div class="chart__plot" id="chart-mix"></div>
+                    </figure>
+                </section>
             </div>
-            <figure class="scrolly__figure">
-                <!-- Images are rendered from the data in script.js -->
-            </figure>
-        </section>
+        </div>
+        <div class="tooltip" aria-hidden="true" hidden></div>
 
-        <section class="outro">
-            <p>End of the story.</p>
+        <section class="about" aria-labelledby="about-heading">
+            <h2 id="about-heading" class="visually-hidden">About the data</h2>
+            <p>Each year theatres in Estonia report their performance to <a href="https://teater.ee/teatristatistika/">Eesti Teatri Agentuur</a> (the Estonian Theatre Agency) who then publishes an aggregated national repertoire detailing each production's categorization, visitors and ticket revenues. This site explores the past eleven of those published overviews, in total covering <strong>2,920</strong> productions.</p>
         </section>
     </main>
 
-    <footer>
+    <footer class="colophon">
+        <p>Data: Eesti Teatri Agentuur, <a href="https://teater.ee/teatristatistika/"><cite>Teatristatistika</cite></a> (<cite>Repertuaari koondnimekiri</cite>, 2015–2025). Inflation adjustment: Eurostat, harmonised index of consumer prices for Estonia (<code>prc_hicp_aind</code>).</p>
+        <p>Co-productions listed under several theatres are counted once. Productions that premiered before 2015 count only their visitors from 2015 on.</p>
+        <p>This site was created by <a href="https://matsenas.ee">Andrius Matšenas</a> with the support of Claude in planning, data aggregation, design, and development.</p>
     </footer>
 </body>
 </html>
