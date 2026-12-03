@@ -1,5 +1,7 @@
 """Merge yearly "Repertuaari koondnimekiri" exports (Eesti Teatri Agentuur) into one JSON file.
 
+Source: https://teater.ee/teatristatistika/
+
 Dev-time helper only; the site itself just fetches the JSON it writes.
 
     python3 build_dataset.py OUTPUT.json EXPORT.xlsx [EXPORT.xlsx ...]
@@ -287,6 +289,7 @@ def main():
         'meta': {
             'title': 'Estonian theatre repertoire, yearly statistics',
             'source': 'Eesti Teatri Agentuur, "Repertuaari koondnimekiri" (yearly exports)',
+            'sourceUrl': 'https://teater.ee/teatristatistika/',
             'years': years,
             'generated': dt.date.today().isoformat(),
             'counts': {'sourceRows': len(records), 'productions': len(productions)},

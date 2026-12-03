@@ -2,6 +2,7 @@
   "meta": {
     "title": "Estonian theatre repertoire, yearly statistics",
     "source": "Eesti Teatri Agentuur, \"Repertuaari koondnimekiri\" (yearly exports)",
+    "sourceUrl": "https://teater.ee/teatristatistika/",
     "years": [
       2015,
       2016,
