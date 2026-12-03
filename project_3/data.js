@@ -57,9 +57,11 @@ export const productionTotals = ({ productions }) =>
     measure 'revenueReal'), and everything else summed as "others", all in that measure. */
 export const topProductions = ({ meta, productions }, measure = 'visitors', count = 3) =>
   meta.years.map((year) => {
-    const ofYear = productions.flatMap(({ title, theatres, seasons }) =>
+    const ofYear = productions.flatMap(({ title, theatres, genre, seasons }) =>
       seasons.filter((s) => s.year === year)
-        .map(({ visitors, revenue, revenueReal, performances }) => ({ title, theatres, visitors, revenue, revenueReal, performances })));
+        .map(({ visitors, revenue, revenueReal, performances }) => ({
+          title, theatres, genre, visitors, revenue, revenueReal, performances,
+        })));
     const ranked = [...ofYear].sort((a, b) => b[measure] - a[measure]);
     const top = ranked.slice(0, count);
     const total = sum(ofYear, (s) => s[measure]);

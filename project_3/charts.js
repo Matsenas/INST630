@@ -645,6 +645,9 @@ export class StackedBarChart extends LiveChart {
   hover(event, row) {
     const group = d3.select(event.currentTarget.parentNode);
     if (this.tooltipRows) {
+      // The hovered row keeps its colour; the others step back (see .has-hover in style.css).
+      this.rowsLayer.classed('has-hover', true);
+      this.rowsLayer.selectAll('.bar-row').classed('is-hovered', false);
       group.classed('is-hovered', true);
       const { title, rows } = this.tooltipRows(row);
       this.tooltip.show(event, title, rows);
@@ -664,6 +667,7 @@ export class StackedBarChart extends LiveChart {
   }
 
   unhover() {
+    this.rowsLayer.classed('has-hover', false);
     this.rowsLayer.selectAll('.bar-row').classed('is-hovered has-focus', false);
     this.rowsLayer.selectAll('.bar-row__label').classed('is-visible', false);
     this.rowsLayer.selectAll('.bar-row__segments path').classed('is-focused', false);
@@ -686,10 +690,11 @@ export const topProductionChart = (container, tooltip, byLens, lens) => new Stac
     parts: [{ key: 'rank-1', value: best[MEASURES[l].field], name: best.title }],
   })),
   rowLabel: ({ best }) => `${best.title} (${best.theatres.join(', ')})`,
-  tooltipRows: ({ year, best }) => ({
-    title: `${year}: ${best.title}`,
+  tooltipRows: ({ best }) => ({
+    title: best.title,
     rows: [
       ['Theatre', best.theatres.join(', ')],
+      ['Genre', best.genre ?? '—'],
       ['Visitors', format.count(best.visitors)],
       ['Revenue, adjusted', format.euros(best.revenueReal)],
       ['Revenue, reported', format.euros(best.revenue)],

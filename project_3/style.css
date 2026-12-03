@@ -727,8 +727,14 @@ a {
     opacity: 0.35;
 }
 
-.is-hovered .bar {
-    filter: brightness(1.12);
+/* Bars with a tooltip (top production per year): the hovered row keeps its colour and name, the
+   other rows step back. */
+.bar-row__name {
+    transition: opacity 150ms ease;
+}
+
+.has-hover .bar-row:not(.is-hovered) :is(.bar, .bar-row__name) {
+    opacity: 0.35;
 }
 
 /* ---------- Tooltip ---------- */
@@ -764,8 +770,10 @@ a {
     margin: 0;
 }
 
+/* Labels stay on one line; a long value (a genre, say) wraps instead. */
 .tooltip dt {
     color: var(--ink-2);
+    white-space: nowrap;
 }
 
 .tooltip dd {
