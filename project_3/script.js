@@ -223,8 +223,12 @@ const drawCharts = ({ trend, items, best, share: shares, mix }) => {
 };
 
 const main = async () => {
-  // The tooltip is fixed to the window, so it would drift off its mark as the page scrolls.
-  window.addEventListener('scroll', () => tooltip.hide(), { passive: true });
+  // The tooltip is fixed to the window, so it would drift off its mark as the page scrolls: a scroll
+  // clears every chart's pick, including one a tap left open.
+  window.addEventListener('scroll', () => {
+    tooltip.hide();
+    story?.charts.forEach((chart) => chart.unhover());
+  }, { passive: true });
 
   try {
     const data = await loadRepertoire();
