@@ -629,10 +629,10 @@ a {
     font-size: 11px;
 }
 
-/* Visitors or revenue per year: one column per year in the middle step of the lens ramp. Hovering
-   a column keeps it in colour while the other years step back. */
+/* Visitors or revenue per year: one column per year in the lens's darkest step, the same colour as
+   the picker's thumb. Hovering a column keeps it in colour while the other years step back. */
 .trend-column {
-    fill: var(--rank-2);
+    fill: var(--rank-1);
     transition: opacity 150ms ease;
 }
 
