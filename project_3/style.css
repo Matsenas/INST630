@@ -4,7 +4,7 @@
 
    The page is read through one of two lenses, set as data-lens on <html> by script.js: visitors
    (a blue ramp) or revenue (a green ramp). The ramp colours are registered properties, so
-   switching lens fades every bar, line and highlight, and the page ground, from one lens to the other. */
+   switching lens fades every bar and highlight, and the page ground, from one lens to the other. */
 
 @property --rank-1 { syntax: "<color>"; inherits: true; initial-value: #0a3a80; }
 @property --rank-2 { syntax: "<color>"; inherits: true; initial-value: #2f7fdc; }
@@ -578,6 +578,12 @@ a {
    so a redraw can never push the panel taller. */
 .chart__plot {
     position: relative;
+    /* Pressing and holding a chart picks a mark (charts.js); it shouldn't select label text, open the
+       iOS callout or flash a tap highlight. */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
     height: clamp(18rem, 58svh, 32rem);
     margin-top: 0.5rem;
 }
@@ -623,37 +629,21 @@ a {
     font-size: 11px;
 }
 
-.line {
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.trend-line {
-    stroke: var(--rank-2);
-    stroke-width: 2.5;
-}
-
-.trend-area {
-    fill: var(--lens-tint);
-    opacity: 0.7;
-}
-
-.trend-dot {
+/* Visitors or revenue per year: one column per year in the middle step of the lens ramp. Hovering
+   a column keeps it in colour while the other years step back. */
+.trend-column {
     fill: var(--rank-2);
-    stroke: var(--surface-1);
-    stroke-width: 2;
+    transition: opacity 150ms ease;
+}
+
+.trend-columns.has-hover .trend-column:not(.is-hovered) {
+    opacity: 0.35;
 }
 
 .axis-title {
     fill: var(--ink);
     font-size: 13px;
     font-weight: 600;
-}
-
-.focus__rule {
-    stroke: var(--rule-strong);
 }
 
 .dot.audience-1 { fill: var(--audience-1); }
