@@ -76,6 +76,49 @@ export const topProductions = ({ meta, productions }, measure = 'visitors', coun
     };
   });
 
+/** The source's bucket for project-based productions: a catch-all, not an organization. */
+export const PROJECT_BUCKET = 'Lavastusprojektid';
+
+/** For each year, the `count` theatres (organizations) with the most visitors (or the most ticket
+    revenue, with measure 'revenueReal'), and every other organization summed as "others". Each
+    theatre is credited with its own published report (byTheatre), so a co-production counts toward
+    every partner; the year's total is the sum of those reports. The project bucket is never ranked
+    and stays in "others". */
+export const topTheatres = ({ meta, productions }, measure = 'visitors', count = 3) =>
+  meta.years.map((year) => {
+    const byTheatre = new Map();
+    for (const { seasons } of productions) {
+      const season = seasons.find((s) => s.year === year);
+      for (const { theatre, ownership, visitors, revenue, revenueReal, performances } of season?.byTheatre ?? []) {
+        const row = byTheatre.get(theatre) ?? {
+          theatre, ownership, visitors: 0, revenue: 0, revenueReal: 0, performances: 0, productions: 0,
+        };
+        byTheatre.set(theatre, {
+          ...row,
+          visitors: row.visitors + visitors,
+          revenue: row.revenue + revenue,
+          revenueReal: row.revenueReal + revenueReal,
+          performances: row.performances + performances,
+          productions: row.productions + 1,
+        });
+      }
+    }
+    const all = [...byTheatre.values()];
+    const ranked = all.filter(({ theatre }) => theatre !== PROJECT_BUCKET)
+      .sort((a, b) => b[measure] - a[measure]);
+    const top = ranked.slice(0, count);
+    const total = sum(all, (t) => t[measure]);
+    const topTotal = sum(top, (t) => t[measure]);
+    return {
+      year,
+      total,
+      top,
+      others: total - topTotal,
+      otherCount: all.length - top.length,
+      topShare: (topTotal / total) * 100,
+    };
+  });
+
 /** For each year, visitors (or, with measure 'revenueReal', ticket revenue in 2025 euros) summed by
     the audience age group of each production, every group listed youngest first. */
 export const audienceMix = ({ meta, productions }, measure = 'visitors') =>
